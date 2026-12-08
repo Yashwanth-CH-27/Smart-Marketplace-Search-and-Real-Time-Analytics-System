@@ -1,0 +1,45 @@
+{
+  "input_fixture": {
+    "parents": [
+      -1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      4535,
+      5441,
+      4161,
+      4778,
+      4799,
+      4709
+    ],
+    "u": 3,
+    "v": 7,
+    "move": 4,
+    "newParent": 2
+  },
+  "expected": [
+    9340,
+    9340,
+    9340,
+    9340
+  ],
+  "observed": [
+    9340,
+    9340,
+    9340,
+    9340
+  ],
+  "pass": true,
+  "explanation": "HLD uses indexed ranges on static topology. Link-cut tree supports path access, cut and link using splay operations; HLD rebuilt after topology change.",
+  "individualExplanation": ""
+}
