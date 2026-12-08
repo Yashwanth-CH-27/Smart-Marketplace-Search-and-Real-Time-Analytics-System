@@ -1,0 +1,48 @@
+{
+  "input_fixture": {
+    "query": "wireless",
+    "toy": "abcbc",
+    "documents": [
+      "P00001",
+      "P00002",
+      "P00003",
+      "P00004",
+      "P00005",
+      "P00006",
+      "P00007",
+      "P00008",
+      "P00009",
+      "P00010",
+      "P00011",
+      "P00012",
+      "P00013",
+      "P00014",
+      "P00015",
+      "P00016",
+      "P00017",
+      "P00018",
+      "P00019",
+      "P00020"
+    ]
+  },
+  "expected": [
+    [
+      11,
+      16,
+      17
+    ],
+    false,
+    false
+  ],
+  "observed": [
+    [
+      11,
+      16,
+      17
+    ],
+    false,
+    false
+  ],
+  "pass": true,
+  "explanation": "Suffix automata store transitions and suffix links; clones split equivalence classes. Per-document mapping preserves boundaries."
+}

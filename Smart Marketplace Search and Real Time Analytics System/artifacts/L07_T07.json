@@ -1,0 +1,53 @@
+{
+  "input_fixture": {
+    "sales": [
+      23,
+      25,
+      29,
+      30,
+      32,
+      23,
+      29,
+      28,
+      22,
+      29,
+      8
+    ],
+    "stock": [
+      12,
+      7,
+      18,
+      0,
+      0,
+      22,
+      4,
+      2,
+      0,
+      11,
+      50
+    ],
+    "l": 3,
+    "r": 9,
+    "point": 5,
+    "d": 3,
+    "inc": 2,
+    "seed": 77
+  },
+  "expected": [
+    196,
+    60,
+    200
+  ],
+  "observed": [
+    196,
+    60,
+    200
+  ],
+  "pass": true,
+  "explanation": "Fenwick point update and prefix difference; lazy range additions defer propagation. Both O(log n) per nonempty operation.",
+  "timings_ms": {
+    "fenwick": 0,
+    "lazy": 0,
+    "naive": 0
+  }
+}

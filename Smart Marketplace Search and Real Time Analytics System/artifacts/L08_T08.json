@@ -1,0 +1,66 @@
+{
+  "input_fixture": {
+    "stock": [
+      12,
+      7,
+      18,
+      0,
+      0,
+      22,
+      4,
+      2,
+      0,
+      11,
+      50,
+      13,
+      45,
+      9,
+      17,
+      5,
+      24,
+      6,
+      0,
+      8
+    ],
+    "updates": [
+      [
+        2,
+        30
+      ],
+      [
+        5,
+        55
+      ]
+    ],
+    "range": [
+      1,
+      10
+    ]
+  },
+  "expected": [
+    [
+      76,
+      99,
+      154
+    ],
+    [
+      76,
+      99,
+      154
+    ]
+  ],
+  "observed": [
+    [
+      76,
+      99,
+      154
+    ],
+    [
+      76,
+      99,
+      154
+    ]
+  ],
+  "pass": true,
+  "explanation": "Path copying shares unchanged subtrees; only latest version is editable (partial persistence). Full snapshots and fat-node histories are reference alternatives."
+}
