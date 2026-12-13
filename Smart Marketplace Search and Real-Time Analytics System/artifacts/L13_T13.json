@@ -1,0 +1,72 @@
+{
+  "id": 13,
+  "title": "Bloom filters for catalogue membership",
+  "input_fixture": {
+    "parameter": 8192,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": [
+    0,
+    true,
+    true
+  ],
+  "observed": [
+    0,
+    true,
+    true
+  ],
+  "pass": true,
+  "metrics": {
+    "bits": 8192,
+    "hashes": 6,
+    "falsePositives": 39,
+    "observedFPR": 0.0195,
+    "expectedFPR": 0.0196,
+    "bytes": 1024
+  },
+  "tables": [
+    {
+      "headers": [
+        "Measure",
+        "Observed"
+      ],
+      "rows": [
+        [
+          "bits",
+          8192
+        ],
+        [
+          "hashes",
+          6
+        ],
+        [
+          "falsePositives",
+          39
+        ],
+        [
+          "observedFPR",
+          0.0195
+        ],
+        [
+          "expectedFPR",
+          0.0196
+        ],
+        [
+          "bytes",
+          1024
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Counting deletion decrements only verified inserted keys. Ordinary bit clearing can remove another key’s membership.",
+    "Scalable filter: append a larger layer and test membership across layers.",
+    "Guided cuckoo trace: capacity 2 buckets, A at bucket 0; B at bucket 1; C can occupy 0 or 2. Move A from 0 to its alternate bucket 2, insert C in 0; delete C by removing its fingerprint. Real cuckoo insertion can fail and requires bounded relocations."
+  ],
+  "explanation": "Standard Bloom no false negatives; probability is a model assuming independent hashes.",
+  "elapsedMs": 25.2385,
+  "individualExplanation": ""
+}

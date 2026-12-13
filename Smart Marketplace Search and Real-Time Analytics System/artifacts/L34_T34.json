@@ -1,0 +1,51 @@
+{
+  "id": 34,
+  "title": "Reranking and caching",
+  "input_fixture": {
+    "parameter": 60000,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": [
+    true,
+    false
+  ],
+  "observed": [
+    true,
+    false
+  ],
+  "pass": true,
+  "metrics": {
+    "coldMs": 13.921,
+    "warmLookupMs": 0.0129,
+    "newVersionMs": 12.0349
+  },
+  "tables": [
+    {
+      "headers": [
+        "Stage",
+        "Top IDs"
+      ],
+      "rows": [
+        [
+          "Fused",
+          "P00001, P00008, P00027, P00006, P00240, P00007, P00120, P00003, P00771, P00022"
+        ],
+        [
+          "Reranked",
+          "P00001, P00008, P00006, P00027, P00007, P00120, P00003, P00771, P00022, P00044"
+        ],
+        [
+          "Version 2",
+          "P00008, P00006, P00027, P00007, P00120, P00003, P00771, P00022, P00044, P00224"
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Version-aware cache keys include text, structured filters, catalogue/index/model versions. Cold and warm times are labeled. Reranking uses bounded deterministic title/description overlap, not a learned model.",
+  "elapsedMs": 26.1679,
+  "individualExplanation": ""
+}

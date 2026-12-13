@@ -1,0 +1,57 @@
+{
+  "id": 14,
+  "title": "HyperLogLog for unique visitors",
+  "input_fixture": {
+    "parameter": 8,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": "tiny estimate near 1",
+  "observed": 1.00196,
+  "pass": true,
+  "metrics": {
+    "registers": 256,
+    "registerBytes": 256,
+    "relativeStdError": 0.065
+  },
+  "tables": [
+    {
+      "headers": [
+        "Seed",
+        "Exact",
+        "Estimate",
+        "Relative error",
+        "Bytes"
+      ],
+      "rows": [
+        [
+          5206,
+          492,
+          481.69364,
+          -0.02095,
+          256
+        ],
+        [
+          5207,
+          486,
+          462.722,
+          -0.0479,
+          256
+        ],
+        [
+          5208,
+          492,
+          462.722,
+          -0.05951,
+          256
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Linear counting for sparse registers; merge compatible precision/hash via register maxima.",
+  "elapsedMs": 9.1262,
+  "individualExplanation": ""
+}

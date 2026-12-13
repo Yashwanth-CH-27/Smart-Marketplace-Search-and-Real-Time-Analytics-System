@@ -1,0 +1,121 @@
+{
+  "id": 26,
+  "title": "Sliding windows and reservoir sampling",
+  "input_fixture": {
+    "parameter": 100,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": [
+    101,
+    20
+  ],
+  "observed": [
+    101,
+    20
+  ],
+  "pass": true,
+  "metrics": {
+    "windowCount": 101,
+    "reservoirCount": 20,
+    "expectedInclusions": 200
+  },
+  "tables": [
+    {
+      "headers": [
+        "Index",
+        "Inclusions / 1000"
+      ],
+      "rows": [
+        [
+          0,
+          173
+        ],
+        [
+          1,
+          209
+        ],
+        [
+          2,
+          228
+        ],
+        [
+          3,
+          211
+        ],
+        [
+          4,
+          197
+        ],
+        [
+          5,
+          188
+        ],
+        [
+          6,
+          184
+        ],
+        [
+          7,
+          215
+        ],
+        [
+          8,
+          221
+        ],
+        [
+          9,
+          198
+        ],
+        [
+          10,
+          174
+        ],
+        [
+          11,
+          190
+        ],
+        [
+          12,
+          193
+        ],
+        [
+          13,
+          202
+        ],
+        [
+          14,
+          209
+        ],
+        [
+          15,
+          206
+        ],
+        [
+          16,
+          210
+        ],
+        [
+          17,
+          193
+        ],
+        [
+          18,
+          195
+        ],
+        [
+          19,
+          204
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Inclusive window [watermark−W, watermark]. Exact boundary included; one tick earlier excluded. Late arrivals older than boundary are dropped in S30. Reservoir covers whole replay, not the current window."
+  ],
+  "explanation": "Algorithm R uniform sampling over all seen events; empirical inclusion frequencies.",
+  "elapsedMs": 4.0302,
+  "individualExplanation": ""
+}

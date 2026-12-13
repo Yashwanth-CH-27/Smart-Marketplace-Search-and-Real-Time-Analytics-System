@@ -1,0 +1,66 @@
+{
+  "id": 20,
+  "title": "Distance metrics and projection hashing",
+  "input_fixture": {
+    "parameter": 6,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "candidateCount": 0,
+    "recallAt5": 0
+  },
+  "tables": [
+    {
+      "headers": [
+        "Metric",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Euclidean",
+          1.7320508075688772
+        ],
+        [
+          "Cosine",
+          0.7302967433402215
+        ],
+        [
+          "Dot product",
+          4
+        ],
+        [
+          "Jaccard",
+          0.3333333333333333
+        ],
+        [
+          "Hamming",
+          2
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Approximate IDs",
+        "Exact IDs"
+      ],
+      "rows": [
+        [
+          "",
+          "P00001, P00027, P00240, P00120, P00164"
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Random hyperplane signs form the binary bucket. p-stable guided example: projection a=[1,-1], offset=.3, width=2; floor((a·x+.3)/2) = -1, y = 0."
+  ],
+  "explanation": "Cosine and dot rankings coincide for unit-normalized vectors. Projection hashing has empirical recall, not guaranteed exactness.",
+  "elapsedMs": 8.9756,
+  "individualExplanation": ""
+}

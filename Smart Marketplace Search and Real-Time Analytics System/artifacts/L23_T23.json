@@ -1,0 +1,91 @@
+{
+  "id": 23,
+  "title": "Inverted files and vector quantization",
+  "input_fixture": {
+    "parameter": 3,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": "Finite reconstruction error",
+  "observed": "Finite reconstruction error",
+  "pass": true,
+  "metrics": {},
+  "tables": [
+    {
+      "headers": [
+        "Codebook size",
+        "Probes",
+        "Build ms",
+        "Query ms",
+        "Recall@5",
+        "Mean squared L2",
+        "Payload bytes"
+      ],
+      "rows": [
+        [
+          4,
+          1,
+          17.4291,
+          0.6651,
+          0.4,
+          0.20026,
+          2736
+        ],
+        [
+          4,
+          3,
+          17.4291,
+          0.1674,
+          0.6,
+          0.20026,
+          2736
+        ],
+        [
+          4,
+          8,
+          17.4291,
+          0.3619,
+          0.6,
+          0.20026,
+          2736
+        ],
+        [
+          8,
+          1,
+          17.5605,
+          0.0619,
+          0.2,
+          0.12898,
+          3248
+        ],
+        [
+          8,
+          3,
+          17.5605,
+          0.2349,
+          0.4,
+          0.12898,
+          3248
+        ],
+        [
+          8,
+          8,
+          17.5605,
+          0.4442,
+          0.4,
+          0.12898,
+          3248
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Training uses first 120 product vectors only; query text is separate.",
+    "Guided OPQ: rotate [1,1] by 45° to [√2,0] before quantization; rotate reconstruction back. Residual: x=[3,4], coarse=[2,3], residual=[1,1]; reconstruct coarse + quantized residual."
+  ],
+  "explanation": "Executed simplified IVF plus product quantization; byte-coded symbols assumed (not JS heap). OPQ/residual are guided traces.",
+  "elapsedMs": 41.744,
+  "individualExplanation": ""
+}

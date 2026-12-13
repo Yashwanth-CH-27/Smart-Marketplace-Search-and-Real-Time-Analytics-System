@@ -1,0 +1,926 @@
+{
+  "project": "Smart Marketplace Search and Real-Time Analytics System",
+  "milestone": 6,
+  "seed": 5206,
+  "runtime": "v22.16.0",
+  "measurement": "Node local execution, elapsedMs measured; not browser timings; payload estimates exclude object overhead",
+  "acceptance": [
+    {
+      "session": 31,
+      "pass": true,
+      "expected": [
+        [
+          "P00001"
+        ],
+        [
+          1
+        ],
+        1
+      ],
+      "observed": [
+        [
+          "P00001"
+        ],
+        [
+          1
+        ],
+        1
+      ],
+      "metrics": {
+        "terms": 1265,
+        "buildMs": 10.2735,
+        "postingBytes": 4,
+        "gapBytes": 1,
+        "skipSteps": 0
+      },
+      "elapsedMs": 12.7347
+    },
+    {
+      "session": 32,
+      "pass": true,
+      "expected": 0.95308,
+      "observed": 0.95308,
+      "metrics": {
+        "matches": 259,
+        "toyScore": 0.9530773732699247
+      },
+      "elapsedMs": 13.1965
+    },
+    {
+      "session": 33,
+      "pass": true,
+      "expected": [
+        "B",
+        "A",
+        "C"
+      ],
+      "observed": [
+        "B",
+        "A",
+        "C"
+      ],
+      "metrics": {
+        "rrfConstant": 60
+      },
+      "elapsedMs": 26.2586
+    },
+    {
+      "session": 34,
+      "pass": true,
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ],
+      "metrics": {
+        "coldMs": 13.921,
+        "warmLookupMs": 0.0129,
+        "newVersionMs": 12.0349
+      },
+      "elapsedMs": 26.1679
+    },
+    {
+      "session": 35,
+      "pass": true,
+      "expected": [
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        0.5
+      ],
+      "observed": [
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        0.5
+      ],
+      "metrics": {
+        "shards": 3,
+        "failedReplica": 1,
+        "MRRtoy": 0.5,
+        "NDCGtoy": 0.6309297535714575
+      },
+      "elapsedMs": 10.5756
+    },
+    {
+      "session": 36,
+      "pass": true,
+      "expected": [
+        true,
+        true,
+        true,
+        1000
+      ],
+      "observed": [
+        true,
+        true,
+        true,
+        1000
+      ],
+      "metrics": {
+        "oldStock": 12,
+        "newStock": 0,
+        "duplicateCandidates": 1,
+        "acceptedEvents": 1000,
+        "uniqueVisitors": 270.4745151353402,
+        "p95": 275.0875
+      },
+      "elapsedMs": 118.2945
+    }
+  ],
+  "limitations": [
+    {
+      "session": 31,
+      "explanation": "Executed exact intersection, varint gap codec and skip traversal; skip-list insertion/search is a worked trace.",
+      "trace": [
+        "Guided skip list: levels L1: 2→8, L0: 2→5→8; search 5 descends from 2 because 8 overshoots. Insert 6 at L0 after 5. Posting skips instead jump within sorted immutable IDs."
+      ]
+    },
+    {
+      "session": 32,
+      "explanation": "BM25 k1=1.2 b=.75. Toy linguistic transformations are shown, not used for ranking; structured filters remain independent.",
+      "trace": []
+    },
+    {
+      "session": 33,
+      "explanation": "RRF sums 1/(k+rank); deterministic ID tie-break. Final frozen constant 60; only development queries used here.",
+      "trace": []
+    },
+    {
+      "session": 34,
+      "explanation": "Version-aware cache keys include text, structured filters, catalogue/index/model versions. Cold and warm times are labeled. Reranking uses bounded deterministic title/description overlap, not a learned model.",
+      "trace": []
+    },
+    {
+      "session": 35,
+      "explanation": "Shard correctness, replica recovery, toy metric calculation and held-out evaluation design.",
+      "trace": [
+        "All shards share global BM25 statistics. Simulated failover uses identical local replica, not distributed infrastructure.",
+        "A/B plan: randomize users, predeclare success metric (search conversion), monitor latency/errors, estimate confidence intervals; no real-user impact measured."
+      ]
+    },
+    {
+      "session": 36,
+      "explanation": "Integrated reproducible demonstration of catalogue change, old state, filtered hybrid search, analytics and held-out evaluation.",
+      "trace": [
+        "Duplicate import staged for review, not silently merged. Stock update creates a new snapshot; old state remains intact.",
+        "Frozen evaluation uses 3 held-out queries with hand-judged partial relevance labels, not comprehensive judgments. Unjudged items treated as zero.",
+        "Local prototype only; no real customer data, payments or distributed deployment."
+      ]
+    }
+  ],
+  "individualExplanation": "",
+  "records": [
+    {
+      "id": 31,
+      "title": "Inverted index and posting lists",
+      "input_fixture": {
+        "parameter": 4,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": [
+        [
+          "P00001"
+        ],
+        [
+          1
+        ],
+        1
+      ],
+      "observed": [
+        [
+          "P00001"
+        ],
+        [
+          1
+        ],
+        1
+      ],
+      "pass": true,
+      "metrics": {
+        "terms": 1265,
+        "buildMs": 10.2735,
+        "postingBytes": 4,
+        "gapBytes": 1,
+        "skipSteps": 0
+      },
+      "tables": [
+        {
+          "headers": [
+            "Posting term",
+            "Documents"
+          ],
+          "rows": [
+            [
+              "lightweight",
+              1
+            ],
+            [
+              "laptop",
+              10
+            ],
+            [
+              "for",
+              466
+            ],
+            [
+              "programming",
+              2
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Matching product IDs"
+          ],
+          "rows": [
+            [
+              "P00001"
+            ]
+          ]
+        }
+      ],
+      "trace": [
+        "Guided skip list: levels L1: 2→8, L0: 2→5→8; search 5 descends from 2 because 8 overshoots. Insert 6 at L0 after 5. Posting skips instead jump within sorted immutable IDs."
+      ],
+      "explanation": "Executed exact intersection, varint gap codec and skip traversal; skip-list insertion/search is a worked trace.",
+      "elapsedMs": 12.7347,
+      "individualExplanation": ""
+    },
+    {
+      "id": 32,
+      "title": "BM25 and query processing",
+      "input_fixture": {
+        "parameter": 60000,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": 0.95308,
+      "observed": 0.95308,
+      "pass": true,
+      "metrics": {
+        "matches": 259,
+        "toyScore": 0.9530773732699247
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rank",
+            "Product",
+            "BM25"
+          ],
+          "rows": [
+            [
+              1,
+              "P00001",
+              19.48915292207279
+            ],
+            [
+              2,
+              "P00008",
+              12.111238746986345
+            ],
+            [
+              3,
+              "P00006",
+              5.820369594269031
+            ],
+            [
+              4,
+              "P00007",
+              5.1055619825001655
+            ],
+            [
+              5,
+              "P00003",
+              4.870382576704873
+            ],
+            [
+              6,
+              "P00022",
+              0.7632006926294973
+            ],
+            [
+              7,
+              "P00044",
+              0.7632006926294973
+            ],
+            [
+              8,
+              "P00049",
+              0.7632006926294973
+            ],
+            [
+              9,
+              "P00057",
+              0.7632006926294973
+            ],
+            [
+              10,
+              "P00066",
+              0.7632006926294973
+            ],
+            [
+              11,
+              "P00071",
+              0.7632006926294973
+            ],
+            [
+              12,
+              "P00095",
+              0.7632006926294973
+            ],
+            [
+              13,
+              "P00123",
+              0.7632006926294973
+            ],
+            [
+              14,
+              "P00132",
+              0.7632006926294973
+            ],
+            [
+              15,
+              "P00156",
+              0.7632006926294973
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Variant",
+            "Tokens"
+          ],
+          "rows": [
+            [
+              "Tokenizer",
+              "lightweight laptop for programming"
+            ],
+            [
+              "Toy stemmer",
+              "lightweight laptop for programm"
+            ],
+            [
+              "Toy lemma dictionary",
+              "lightweight laptop for programming"
+            ],
+            [
+              "Controlled synonyms",
+              "lightweight laptop for programming"
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "BM25 k1=1.2 b=.75. Toy linguistic transformations are shown, not used for ranking; structured filters remain independent.",
+      "elapsedMs": 13.1965,
+      "individualExplanation": ""
+    },
+    {
+      "id": 33,
+      "title": "Hybrid retrieval with reciprocal rank fusion",
+      "input_fixture": {
+        "parameter": 60,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": [
+        "B",
+        "A",
+        "C"
+      ],
+      "observed": [
+        "B",
+        "A",
+        "C"
+      ],
+      "pass": true,
+      "metrics": {
+        "rrfConstant": 60
+      },
+      "tables": [
+        {
+          "headers": [
+            "ID",
+            "Fused score"
+          ],
+          "rows": [
+            [
+              "B",
+              0.03252247488101534
+            ],
+            [
+              "A",
+              0.01639344262295082
+            ],
+            [
+              "C",
+              0.016129032258064516
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Development query",
+            "Method",
+            "MRR",
+            "NDCG",
+            "Recall"
+          ],
+          "rows": [
+            [
+              "wireless speaker",
+              "lex",
+              1,
+              1,
+              1
+            ],
+            [
+              "wireless speaker",
+              "vec",
+              1,
+              0.45655515671440333,
+              1
+            ],
+            [
+              "wireless speaker",
+              "hybrid",
+              1,
+              0.7482484020681008,
+              1
+            ],
+            [
+              "programming laptop",
+              "lex",
+              1,
+              1,
+              1
+            ],
+            [
+              "programming laptop",
+              "vec",
+              1,
+              0.9905050044732624,
+              1
+            ],
+            [
+              "programming laptop",
+              "hybrid",
+              1,
+              0.9941825709069458,
+              1
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "RRF sums 1/(k+rank); deterministic ID tie-break. Final frozen constant 60; only development queries used here.",
+      "elapsedMs": 26.2586,
+      "individualExplanation": ""
+    },
+    {
+      "id": 34,
+      "title": "Reranking and caching",
+      "input_fixture": {
+        "parameter": 60000,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ],
+      "pass": true,
+      "metrics": {
+        "coldMs": 13.921,
+        "warmLookupMs": 0.0129,
+        "newVersionMs": 12.0349
+      },
+      "tables": [
+        {
+          "headers": [
+            "Stage",
+            "Top IDs"
+          ],
+          "rows": [
+            [
+              "Fused",
+              "P00001, P00008, P00027, P00006, P00240, P00007, P00120, P00003, P00771, P00022"
+            ],
+            [
+              "Reranked",
+              "P00001, P00008, P00006, P00027, P00007, P00120, P00003, P00771, P00022, P00044"
+            ],
+            [
+              "Version 2",
+              "P00008, P00006, P00027, P00007, P00120, P00003, P00771, P00022, P00044, P00224"
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "Version-aware cache keys include text, structured filters, catalogue/index/model versions. Cold and warm times are labeled. Reranking uses bounded deterministic title/description overlap, not a learned model.",
+      "elapsedMs": 26.1679,
+      "individualExplanation": ""
+    },
+    {
+      "id": 35,
+      "title": "Distributed retrieval and evaluation design",
+      "input_fixture": {
+        "parameter": 3,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": [
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        0.5
+      ],
+      "observed": [
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        [
+          "P00001",
+          "P00008",
+          "P00006",
+          "P00009",
+          "P00010",
+          "P00004",
+          "P00005",
+          "P00007",
+          "P00002",
+          "P00003"
+        ],
+        0.5
+      ],
+      "pass": true,
+      "metrics": {
+        "shards": 3,
+        "failedReplica": 1,
+        "MRRtoy": 0.5,
+        "NDCGtoy": 0.6309297535714575
+      },
+      "tables": [
+        {
+          "headers": [
+            "Method",
+            "IDs"
+          ],
+          "rows": [
+            [
+              "Global",
+              "P00001, P00008, P00006, P00009, P00010, P00004, P00005, P00007, P00002, P00003"
+            ],
+            [
+              "Shard merge",
+              "P00001, P00008, P00006, P00009, P00010, P00004, P00005, P00007, P00002, P00003"
+            ],
+            [
+              "Replica recovery",
+              "P00001, P00008, P00006, P00009, P00010, P00004, P00005, P00007, P00002, P00003"
+            ]
+          ]
+        }
+      ],
+      "trace": [
+        "All shards share global BM25 statistics. Simulated failover uses identical local replica, not distributed infrastructure.",
+        "A/B plan: randomize users, predeclare success metric (search conversion), monitor latency/errors, estimate confidence intervals; no real-user impact measured."
+      ],
+      "explanation": "Shard correctness, replica recovery, toy metric calculation and held-out evaluation design.",
+      "elapsedMs": 10.5756,
+      "individualExplanation": ""
+    },
+    {
+      "id": 36,
+      "title": "Integrated demonstration and engineering review",
+      "input_fixture": {
+        "parameter": 60000,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": [
+        true,
+        true,
+        true,
+        1000
+      ],
+      "observed": [
+        true,
+        true,
+        true,
+        1000
+      ],
+      "pass": true,
+      "metrics": {
+        "oldStock": 12,
+        "newStock": 0,
+        "duplicateCandidates": 1,
+        "acceptedEvents": 1000,
+        "uniqueVisitors": 270.4745151353402,
+        "p95": 275.0875
+      },
+      "tables": [
+        {
+          "headers": [
+            "ID",
+            "Product",
+            "Price",
+            "Stock",
+            "Score"
+          ],
+          "rows": [
+            [
+              "P00008",
+              "DevStation 16",
+              59500,
+              2,
+              0.02039344262295082
+            ],
+            [
+              "P00006",
+              "CloudPad 14",
+              42490,
+              22,
+              0.020129032258064516
+            ],
+            [
+              "P00027",
+              "Axiom Panel 80",
+              37340,
+              10,
+              0.01839344262295082
+            ],
+            [
+              "P00007",
+              "WorkMate 15",
+              57990,
+              4,
+              0.017873015873015874
+            ],
+            [
+              "P00120",
+              "Vector Vision 75",
+              24520,
+              16,
+              0.017873015873015874
+            ],
+            [
+              "P00003",
+              "NovaLite 13",
+              48990,
+              18,
+              0.017625000000000002
+            ],
+            [
+              "P00771",
+              "Luma Panel 63",
+              8510,
+              52,
+              0.017625000000000002
+            ],
+            [
+              "P00022",
+              "Vector Cam 48",
+              10780,
+              32,
+              0.017384615384615387
+            ],
+            [
+              "P00044",
+              "Zenith Snap 82",
+              12550,
+              5,
+              0.017151515151515154
+            ],
+            [
+              "P00224",
+              "Nova View 10",
+              9540,
+              2,
+              0.017151515151515154
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Held-out query",
+            "Frozen method",
+            "MRR",
+            "NDCG",
+            "Recall"
+          ],
+          "rows": [
+            [
+              "USB-C charger",
+              "lex",
+              1,
+              1,
+              0.5
+            ],
+            [
+              "USB-C charger",
+              "vec",
+              0.25,
+              0.3951,
+              0.5
+            ],
+            [
+              "USB-C charger",
+              "hybrid",
+              1,
+              0.9173,
+              0.5
+            ],
+            [
+              "USB-C charger",
+              "rerank",
+              1,
+              0.9173,
+              0.5
+            ],
+            [
+              "USB-C charger",
+              "baseline",
+              1,
+              1,
+              0.5
+            ],
+            [
+              "4K camera",
+              "lex",
+              1,
+              1,
+              1
+            ],
+            [
+              "4K camera",
+              "vec",
+              0.5,
+              0.6254,
+              1
+            ],
+            [
+              "4K camera",
+              "hybrid",
+              1,
+              1,
+              1
+            ],
+            [
+              "4K camera",
+              "rerank",
+              1,
+              1,
+              1
+            ],
+            [
+              "4K camera",
+              "baseline",
+              1,
+              1,
+              0.5
+            ],
+            [
+              "heart rate tracker",
+              "lex",
+              1,
+              1,
+              1
+            ],
+            [
+              "heart rate tracker",
+              "vec",
+              0.1429,
+              0.3333,
+              1
+            ],
+            [
+              "heart rate tracker",
+              "hybrid",
+              1,
+              1,
+              1
+            ],
+            [
+              "heart rate tracker",
+              "rerank",
+              1,
+              1,
+              1
+            ],
+            [
+              "heart rate tracker",
+              "baseline",
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "trace": [
+        "Duplicate import staged for review, not silently merged. Stock update creates a new snapshot; old state remains intact.",
+        "Frozen evaluation uses 3 held-out queries with hand-judged partial relevance labels, not comprehensive judgments. Unjudged items treated as zero.",
+        "Local prototype only; no real customer data, payments or distributed deployment."
+      ],
+      "explanation": "Integrated reproducible demonstration of catalogue change, old state, filtered hybrid search, analytics and held-out evaluation.",
+      "elapsedMs": 118.2945,
+      "individualExplanation": ""
+    }
+  ]
+}

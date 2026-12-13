@@ -1,0 +1,78 @@
+{
+  "id": 15,
+  "title": "Count Min Sketch for query frequency",
+  "input_fixture": {
+    "parameter": 32,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "epsilon": 0.08495,
+    "delta": 0.01832,
+    "bytes": 512,
+    "events": 3000
+  },
+  "tables": [
+    {
+      "headers": [
+        "Query",
+        "Exact",
+        "Estimate",
+        "Overcount"
+      ],
+      "rows": [
+        [
+          "laptop",
+          2084,
+          2084,
+          0
+        ],
+        [
+          "hub",
+          229,
+          229,
+          0
+        ],
+        [
+          "camera",
+          235,
+          235,
+          0
+        ],
+        [
+          "audio",
+          226,
+          226,
+          0
+        ],
+        [
+          "watch",
+          226,
+          226,
+          0
+        ],
+        [
+          "rare absent",
+          0,
+          0,
+          0
+        ],
+        [
+          "rare1926",
+          0,
+          226,
+          226
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "For nonnegative updates, estimates never underestimate; additive εN bound with probability at least 1−δ under suitable independent hashes. Hash family here is illustrative.",
+  "elapsedMs": 10.3501,
+  "individualExplanation": ""
+}

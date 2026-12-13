@@ -1,0 +1,56 @@
+{
+  "note": "Small manually specified partial relevance fixture; unjudged products are treated as zero; held-out queries separate from development.",
+  "queries": [
+    {
+      "split": "development",
+      "q": "wireless speaker",
+      "category": "Audio",
+      "max": 60000,
+      "grades": {
+        "P00017": 3,
+        "P00018": 3,
+        "P00012": 1
+      }
+    },
+    {
+      "split": "development",
+      "q": "programming laptop",
+      "category": "Laptops",
+      "max": 60000,
+      "grades": {
+        "P00001": 3,
+        "P00008": 3,
+        "P00007": 1
+      }
+    },
+    {
+      "split": "held-out",
+      "q": "USB-C charger",
+      "category": "Accessories",
+      "max": 60000,
+      "grades": {
+        "P00013": 3,
+        "P00019": 1
+      }
+    },
+    {
+      "split": "held-out",
+      "q": "4K camera",
+      "category": "Cameras",
+      "max": 60000,
+      "grades": {
+        "P00016": 3,
+        "P00020": 1
+      }
+    },
+    {
+      "split": "held-out",
+      "q": "heart rate tracker",
+      "category": "Wearables",
+      "max": 60000,
+      "grades": {
+        "P00011": 3
+      }
+    }
+  ]
+}

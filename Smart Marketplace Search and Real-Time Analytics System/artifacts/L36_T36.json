@@ -1,0 +1,239 @@
+{
+  "id": 36,
+  "title": "Integrated demonstration and engineering review",
+  "input_fixture": {
+    "parameter": 60000,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": [
+    true,
+    true,
+    true,
+    1000
+  ],
+  "observed": [
+    true,
+    true,
+    true,
+    1000
+  ],
+  "pass": true,
+  "metrics": {
+    "oldStock": 12,
+    "newStock": 0,
+    "duplicateCandidates": 1,
+    "acceptedEvents": 1000,
+    "uniqueVisitors": 270.4745151353402,
+    "p95": 275.0875
+  },
+  "tables": [
+    {
+      "headers": [
+        "ID",
+        "Product",
+        "Price",
+        "Stock",
+        "Score"
+      ],
+      "rows": [
+        [
+          "P00008",
+          "DevStation 16",
+          59500,
+          2,
+          0.02039344262295082
+        ],
+        [
+          "P00006",
+          "CloudPad 14",
+          42490,
+          22,
+          0.020129032258064516
+        ],
+        [
+          "P00027",
+          "Axiom Panel 80",
+          37340,
+          10,
+          0.01839344262295082
+        ],
+        [
+          "P00007",
+          "WorkMate 15",
+          57990,
+          4,
+          0.017873015873015874
+        ],
+        [
+          "P00120",
+          "Vector Vision 75",
+          24520,
+          16,
+          0.017873015873015874
+        ],
+        [
+          "P00003",
+          "NovaLite 13",
+          48990,
+          18,
+          0.017625000000000002
+        ],
+        [
+          "P00771",
+          "Luma Panel 63",
+          8510,
+          52,
+          0.017625000000000002
+        ],
+        [
+          "P00022",
+          "Vector Cam 48",
+          10780,
+          32,
+          0.017384615384615387
+        ],
+        [
+          "P00044",
+          "Zenith Snap 82",
+          12550,
+          5,
+          0.017151515151515154
+        ],
+        [
+          "P00224",
+          "Nova View 10",
+          9540,
+          2,
+          0.017151515151515154
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Held-out query",
+        "Frozen method",
+        "MRR",
+        "NDCG",
+        "Recall"
+      ],
+      "rows": [
+        [
+          "USB-C charger",
+          "lex",
+          1,
+          1,
+          0.5
+        ],
+        [
+          "USB-C charger",
+          "vec",
+          0.25,
+          0.3951,
+          0.5
+        ],
+        [
+          "USB-C charger",
+          "hybrid",
+          1,
+          0.9173,
+          0.5
+        ],
+        [
+          "USB-C charger",
+          "rerank",
+          1,
+          0.9173,
+          0.5
+        ],
+        [
+          "USB-C charger",
+          "baseline",
+          1,
+          1,
+          0.5
+        ],
+        [
+          "4K camera",
+          "lex",
+          1,
+          1,
+          1
+        ],
+        [
+          "4K camera",
+          "vec",
+          0.5,
+          0.6254,
+          1
+        ],
+        [
+          "4K camera",
+          "hybrid",
+          1,
+          1,
+          1
+        ],
+        [
+          "4K camera",
+          "rerank",
+          1,
+          1,
+          1
+        ],
+        [
+          "4K camera",
+          "baseline",
+          1,
+          1,
+          0.5
+        ],
+        [
+          "heart rate tracker",
+          "lex",
+          1,
+          1,
+          1
+        ],
+        [
+          "heart rate tracker",
+          "vec",
+          0.1429,
+          0.3333,
+          1
+        ],
+        [
+          "heart rate tracker",
+          "hybrid",
+          1,
+          1,
+          1
+        ],
+        [
+          "heart rate tracker",
+          "rerank",
+          1,
+          1,
+          1
+        ],
+        [
+          "heart rate tracker",
+          "baseline",
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Duplicate import staged for review, not silently merged. Stock update creates a new snapshot; old state remains intact.",
+    "Frozen evaluation uses 3 held-out queries with hand-judged partial relevance labels, not comprehensive judgments. Unjudged items treated as zero.",
+    "Local prototype only; no real customer data, payments or distributed deployment."
+  ],
+  "explanation": "Integrated reproducible demonstration of catalogue change, old state, filtered hybrid search, analytics and held-out evaluation.",
+  "elapsedMs": 118.2945,
+  "individualExplanation": ""
+}

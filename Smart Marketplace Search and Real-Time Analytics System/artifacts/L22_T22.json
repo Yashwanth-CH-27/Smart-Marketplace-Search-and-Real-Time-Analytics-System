@@ -1,0 +1,92 @@
+{
+  "id": 22,
+  "title": "Graph indexes and disk based ANN",
+  "input_fixture": {
+    "parameter": 24,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": "Valid candidate lists",
+  "observed": "Valid candidate lists",
+  "pass": true,
+  "metrics": {},
+  "tables": [
+    {
+      "headers": [
+        "Degree target",
+        "ef",
+        "Build ms",
+        "Query ms",
+        "Seen",
+        "Recall@5",
+        "Edge payload bytes"
+      ],
+      "rows": [
+        [
+          4,
+          4,
+          15.639,
+          1.0763,
+          47,
+          0.8,
+          6752
+        ],
+        [
+          4,
+          24,
+          15.639,
+          3.0307,
+          110,
+          1,
+          6752
+        ],
+        [
+          4,
+          100,
+          15.639,
+          13.9089,
+          175,
+          1,
+          6752
+        ],
+        [
+          8,
+          4,
+          16.5421,
+          0.6707,
+          73,
+          1,
+          13248
+        ],
+        [
+          8,
+          24,
+          16.5421,
+          4.9488,
+          136,
+          1,
+          13248
+        ],
+        [
+          8,
+          100,
+          16.5421,
+          21.2455,
+          180,
+          1,
+          13248
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Executed: simplified two-layer proximity graph (HNSW-inspired), not production HNSW.",
+    "Guided NSG: start A, candidates B (distance 4) and C (2), expand C, discover D (1); keep D, prune redundant edges.",
+    "Guided DiskANN: page 0 contains entry A, page 2 contains C and D; beam visits A→C→D, two distinct simulated page reads, not disk measurements."
+  ],
+  "explanation": "Graph recall/latency/space trade-offs; guided NSG and DiskANN traces explicitly modeled.",
+  "elapsedMs": 78.7023,
+  "individualExplanation": ""
+}

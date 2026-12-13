@@ -1,0 +1,99 @@
+{
+  "id": 19,
+  "title": "Dimensionality and exact vector retrieval",
+  "input_fixture": {
+    "parameter": 24,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": "Exact IDs agree",
+  "observed": "Exact IDs agree",
+  "pass": true,
+  "metrics": {
+    "topK": 5
+  },
+  "tables": [
+    {
+      "headers": [
+        "Dimensions",
+        "Products",
+        "ms",
+        "Vector payload bytes",
+        "Exact neighbors"
+      ],
+      "rows": [
+        [
+          4,
+          20,
+          0.119,
+          640,
+          "P00006, P00017, P00016, P00018, P00015"
+        ],
+        [
+          4,
+          200,
+          0.1601,
+          6400,
+          "P00137, P00055, P00131, P00165, P00025"
+        ],
+        [
+          4,
+          1000,
+          0.8164,
+          32000,
+          "P00868, P00137, P00228, P00240, P00311"
+        ],
+        [
+          24,
+          20,
+          0.023,
+          3840,
+          "P00001, P00010, P00002, P00006, P00008"
+        ],
+        [
+          24,
+          200,
+          0.4608,
+          38400,
+          "P00001, P00027, P00120, P00164, P00197"
+        ],
+        [
+          24,
+          1000,
+          1.6904,
+          192000,
+          "P00001, P00395, P00027, P00240, P00120"
+        ],
+        [
+          64,
+          20,
+          0.1027,
+          10240,
+          "P00001, P00006, P00017, P00018, P00008"
+        ],
+        [
+          64,
+          200,
+          0.5444,
+          102400,
+          "P00021, P00001, P00027, P00185, P00034"
+        ],
+        [
+          64,
+          1000,
+          7.6732,
+          512000,
+          "P00268, P00021, P00222, P00320, P00001"
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "Toy query [1,0], points [1,0], [0,1], [0,0]: distances 0, √2, 1. Neighbour order 1,3,2."
+  ],
+  "explanation": "Exhaustive Euclidean retrieval of normalized hashed text vectors. Neighbour recall is not user relevance.",
+  "elapsedMs": 143.055,
+  "individualExplanation": ""
+}

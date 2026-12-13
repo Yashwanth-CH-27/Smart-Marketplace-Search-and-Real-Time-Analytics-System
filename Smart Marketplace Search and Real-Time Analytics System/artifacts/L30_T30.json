@@ -1,0 +1,110 @@
+{
+  "id": 30,
+  "title": "Real time pipeline integration",
+  "input_fixture": {
+    "parameter": 100,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": [
+    1000,
+    1,
+    1,
+    101
+  ],
+  "observed": [
+    1000,
+    1,
+    1,
+    101
+  ],
+  "pass": true,
+  "metrics": {
+    "accepted": 1000,
+    "duplicates": 1,
+    "late": 1,
+    "uniqueEstimate": 270.4745151353402,
+    "p95": 275.0875,
+    "throughputPerSecond": 103587.22562,
+    "sketchBytes": 3392
+  },
+  "tables": [
+    {
+      "headers": [
+        "Accepted",
+        "Cumulative laptop count",
+        "Window records"
+      ],
+      "rows": [
+        [
+          100,
+          69,
+          100
+        ],
+        [
+          200,
+          133,
+          101
+        ],
+        [
+          300,
+          203,
+          101
+        ],
+        [
+          400,
+          266,
+          101
+        ],
+        [
+          500,
+          342,
+          101
+        ],
+        [
+          600,
+          417,
+          101
+        ],
+        [
+          700,
+          484,
+          101
+        ],
+        [
+          800,
+          484,
+          101
+        ],
+        [
+          900,
+          484,
+          101
+        ],
+        [
+          1000,
+          484,
+          101
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Recent query",
+        "Count"
+      ],
+      "rows": [
+        [
+          "camera",
+          101
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Deduplicate within retained window only; drop events older than watermark−W; cumulative sketches are not windowed. Seeded replay, not production traffic.",
+  "elapsedMs": 10.1312,
+  "individualExplanation": ""
+}

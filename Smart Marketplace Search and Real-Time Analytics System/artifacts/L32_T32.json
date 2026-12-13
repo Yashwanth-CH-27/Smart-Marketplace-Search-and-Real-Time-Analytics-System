@@ -1,0 +1,132 @@
+{
+  "id": 32,
+  "title": "BM25 and query processing",
+  "input_fixture": {
+    "parameter": 60000,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": 0.95308,
+  "observed": 0.95308,
+  "pass": true,
+  "metrics": {
+    "matches": 259,
+    "toyScore": 0.9530773732699247
+  },
+  "tables": [
+    {
+      "headers": [
+        "Rank",
+        "Product",
+        "BM25"
+      ],
+      "rows": [
+        [
+          1,
+          "P00001",
+          19.48915292207279
+        ],
+        [
+          2,
+          "P00008",
+          12.111238746986345
+        ],
+        [
+          3,
+          "P00006",
+          5.820369594269031
+        ],
+        [
+          4,
+          "P00007",
+          5.1055619825001655
+        ],
+        [
+          5,
+          "P00003",
+          4.870382576704873
+        ],
+        [
+          6,
+          "P00022",
+          0.7632006926294973
+        ],
+        [
+          7,
+          "P00044",
+          0.7632006926294973
+        ],
+        [
+          8,
+          "P00049",
+          0.7632006926294973
+        ],
+        [
+          9,
+          "P00057",
+          0.7632006926294973
+        ],
+        [
+          10,
+          "P00066",
+          0.7632006926294973
+        ],
+        [
+          11,
+          "P00071",
+          0.7632006926294973
+        ],
+        [
+          12,
+          "P00095",
+          0.7632006926294973
+        ],
+        [
+          13,
+          "P00123",
+          0.7632006926294973
+        ],
+        [
+          14,
+          "P00132",
+          0.7632006926294973
+        ],
+        [
+          15,
+          "P00156",
+          0.7632006926294973
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Variant",
+        "Tokens"
+      ],
+      "rows": [
+        [
+          "Tokenizer",
+          "lightweight laptop for programming"
+        ],
+        [
+          "Toy stemmer",
+          "lightweight laptop for programm"
+        ],
+        [
+          "Toy lemma dictionary",
+          "lightweight laptop for programming"
+        ],
+        [
+          "Controlled synonyms",
+          "lightweight laptop for programming"
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "BM25 k1=1.2 b=.75. Toy linguistic transformations are shown, not used for ranking; structured filters remain independent.",
+  "elapsedMs": 13.1965,
+  "individualExplanation": ""
+}

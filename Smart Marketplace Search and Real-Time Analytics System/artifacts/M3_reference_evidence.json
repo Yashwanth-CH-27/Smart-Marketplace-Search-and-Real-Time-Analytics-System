@@ -1,0 +1,638 @@
+{
+  "project": "Smart Marketplace Search and Real-Time Analytics System",
+  "milestone": 3,
+  "seed": 5206,
+  "runtime": "v22.16.0",
+  "measurement": "Node local execution, elapsedMs measured; not browser timings; payload estimates exclude object overhead",
+  "acceptance": [
+    {
+      "session": 13,
+      "pass": true,
+      "expected": [
+        0,
+        true,
+        true
+      ],
+      "observed": [
+        0,
+        true,
+        true
+      ],
+      "metrics": {
+        "bits": 8192,
+        "hashes": 6,
+        "falsePositives": 39,
+        "observedFPR": 0.0195,
+        "expectedFPR": 0.0196,
+        "bytes": 1024
+      },
+      "elapsedMs": 25.2385
+    },
+    {
+      "session": 14,
+      "pass": true,
+      "expected": "tiny estimate near 1",
+      "observed": 1.00196,
+      "metrics": {
+        "registers": 256,
+        "registerBytes": 256,
+        "relativeStdError": 0.065
+      },
+      "elapsedMs": 9.1262
+    },
+    {
+      "session": 15,
+      "pass": true,
+      "expected": true,
+      "observed": true,
+      "metrics": {
+        "epsilon": 0.08495,
+        "delta": 0.01832,
+        "bytes": 512,
+        "events": 3000
+      },
+      "elapsedMs": 10.3501
+    },
+    {
+      "session": 16,
+      "pass": true,
+      "expected": 3,
+      "observed": 3,
+      "metrics": {
+        "samples": 3000,
+        "exactPayloadBytes": 24000
+      },
+      "elapsedMs": 27.874
+    },
+    {
+      "session": 17,
+      "pass": true,
+      "expected": true,
+      "observed": true,
+      "metrics": {
+        "candidatePrecision": 1,
+        "candidateRecall": 0.5
+      },
+      "elapsedMs": 2.008
+    },
+    {
+      "session": 18,
+      "pass": true,
+      "expected": true,
+      "observed": true,
+      "metrics": {
+        "events": 3000,
+        "decrements": 226,
+        "threshold": 600,
+        "counters": 4
+      },
+      "elapsedMs": 17.6792
+    }
+  ],
+  "limitations": [
+    {
+      "session": 13,
+      "explanation": "Standard Bloom no false negatives; probability is a model assuming independent hashes.",
+      "trace": [
+        "Counting deletion decrements only verified inserted keys. Ordinary bit clearing can remove another key’s membership.",
+        "Scalable filter: append a larger layer and test membership across layers.",
+        "Guided cuckoo trace: capacity 2 buckets, A at bucket 0; B at bucket 1; C can occupy 0 or 2. Move A from 0 to its alternate bucket 2, insert C in 0; delete C by removing its fingerprint. Real cuckoo insertion can fail and requires bounded relocations."
+      ]
+    },
+    {
+      "session": 14,
+      "explanation": "Linear counting for sparse registers; merge compatible precision/hash via register maxima.",
+      "trace": []
+    },
+    {
+      "session": 15,
+      "explanation": "For nonnegative updates, estimates never underestimate; additive εN bound with probability at least 1−δ under suitable independent hashes. Hash family here is illustrative.",
+      "trace": []
+    },
+    {
+      "session": 16,
+      "explanation": "Guided centroid t-digest implementation, linear interpolated exact quantiles; no universal strict error bound. Byte counts exclude object overhead.",
+      "trace": []
+    },
+    {
+      "session": 17,
+      "explanation": "MinHash banding and SimHash Hamming are candidate filters; exact Jaccard verifies threshold. Labels represent edited pairs, not the threshold itself.",
+      "trace": []
+    },
+    {
+      "session": 18,
+      "explanation": "Misra-Gries retains items above N/(k+1) deterministically; estimates may undercount and order can differ. Space-Saving replaces a minimum counter.",
+      "trace": []
+    }
+  ],
+  "individualExplanation": "",
+  "records": [
+    {
+      "id": 13,
+      "title": "Bloom filters for catalogue membership",
+      "input_fixture": {
+        "parameter": 8192,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": [
+        0,
+        true,
+        true
+      ],
+      "observed": [
+        0,
+        true,
+        true
+      ],
+      "pass": true,
+      "metrics": {
+        "bits": 8192,
+        "hashes": 6,
+        "falsePositives": 39,
+        "observedFPR": 0.0195,
+        "expectedFPR": 0.0196,
+        "bytes": 1024
+      },
+      "tables": [
+        {
+          "headers": [
+            "Measure",
+            "Observed"
+          ],
+          "rows": [
+            [
+              "bits",
+              8192
+            ],
+            [
+              "hashes",
+              6
+            ],
+            [
+              "falsePositives",
+              39
+            ],
+            [
+              "observedFPR",
+              0.0195
+            ],
+            [
+              "expectedFPR",
+              0.0196
+            ],
+            [
+              "bytes",
+              1024
+            ]
+          ]
+        }
+      ],
+      "trace": [
+        "Counting deletion decrements only verified inserted keys. Ordinary bit clearing can remove another key’s membership.",
+        "Scalable filter: append a larger layer and test membership across layers.",
+        "Guided cuckoo trace: capacity 2 buckets, A at bucket 0; B at bucket 1; C can occupy 0 or 2. Move A from 0 to its alternate bucket 2, insert C in 0; delete C by removing its fingerprint. Real cuckoo insertion can fail and requires bounded relocations."
+      ],
+      "explanation": "Standard Bloom no false negatives; probability is a model assuming independent hashes.",
+      "elapsedMs": 25.2385,
+      "individualExplanation": ""
+    },
+    {
+      "id": 14,
+      "title": "HyperLogLog for unique visitors",
+      "input_fixture": {
+        "parameter": 8,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": "tiny estimate near 1",
+      "observed": 1.00196,
+      "pass": true,
+      "metrics": {
+        "registers": 256,
+        "registerBytes": 256,
+        "relativeStdError": 0.065
+      },
+      "tables": [
+        {
+          "headers": [
+            "Seed",
+            "Exact",
+            "Estimate",
+            "Relative error",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              5206,
+              492,
+              481.69364,
+              -0.02095,
+              256
+            ],
+            [
+              5207,
+              486,
+              462.722,
+              -0.0479,
+              256
+            ],
+            [
+              5208,
+              492,
+              462.722,
+              -0.05951,
+              256
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "Linear counting for sparse registers; merge compatible precision/hash via register maxima.",
+      "elapsedMs": 9.1262,
+      "individualExplanation": ""
+    },
+    {
+      "id": 15,
+      "title": "Count Min Sketch for query frequency",
+      "input_fixture": {
+        "parameter": 32,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "metrics": {
+        "epsilon": 0.08495,
+        "delta": 0.01832,
+        "bytes": 512,
+        "events": 3000
+      },
+      "tables": [
+        {
+          "headers": [
+            "Query",
+            "Exact",
+            "Estimate",
+            "Overcount"
+          ],
+          "rows": [
+            [
+              "laptop",
+              2084,
+              2084,
+              0
+            ],
+            [
+              "hub",
+              229,
+              229,
+              0
+            ],
+            [
+              "camera",
+              235,
+              235,
+              0
+            ],
+            [
+              "audio",
+              226,
+              226,
+              0
+            ],
+            [
+              "watch",
+              226,
+              226,
+              0
+            ],
+            [
+              "rare absent",
+              0,
+              0,
+              0
+            ],
+            [
+              "rare1926",
+              0,
+              226,
+              226
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "For nonnegative updates, estimates never underestimate; additive εN bound with probability at least 1−δ under suitable independent hashes. Hash family here is illustrative.",
+      "elapsedMs": 10.3501,
+      "individualExplanation": ""
+    },
+    {
+      "id": 16,
+      "title": "Latency percentiles with t digest",
+      "input_fixture": {
+        "parameter": 50,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": 3,
+      "observed": 3,
+      "pass": true,
+      "metrics": {
+        "samples": 3000,
+        "exactPayloadBytes": 24000
+      },
+      "tables": [
+        {
+          "headers": [
+            "Compression",
+            "Quantile",
+            "Exact",
+            "Estimate",
+            "Value error",
+            "CDF rank error",
+            "Centroid bytes"
+          ],
+          "rows": [
+            [
+              10,
+              0.5,
+              46,
+              47.20682,
+              1.20682,
+              0.00867,
+              768
+            ],
+            [
+              10,
+              0.95,
+              269,
+              269.12879,
+              0.12879,
+              0.00167,
+              768
+            ],
+            [
+              10,
+              0.99,
+              301,
+              300.82076,
+              0.17924,
+              0.00067,
+              768
+            ],
+            [
+              50,
+              0.5,
+              46,
+              45.62855,
+              0.37145,
+              0.00033,
+              3168
+            ],
+            [
+              50,
+              0.95,
+              269,
+              268.65542,
+              0.34458,
+              0.001,
+              3168
+            ],
+            [
+              50,
+              0.99,
+              301,
+              300.8775,
+              0.1225,
+              0.00067,
+              3168
+            ],
+            [
+              100,
+              0.5,
+              46,
+              45.59663,
+              0.40337,
+              0.00033,
+              5680
+            ],
+            [
+              100,
+              0.95,
+              269,
+              268.806,
+              0.194,
+              0.001,
+              5680
+            ],
+            [
+              100,
+              0.99,
+              301,
+              301,
+              0,
+              0.00067,
+              5680
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "Guided centroid t-digest implementation, linear interpolated exact quantiles; no universal strict error bound. Byte counts exclude object overhead.",
+      "elapsedMs": 27.874,
+      "individualExplanation": ""
+    },
+    {
+      "id": 17,
+      "title": "Duplicate listings and locality sensitive hashing",
+      "input_fixture": {
+        "parameter": 60,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000,
+        "texts": [
+          "compact wireless speaker bluetooth battery",
+          "compact wireless speaker bluetooth long battery",
+          "compact wireless speaker bluetooth battery",
+          "lightweight laptop programming memory",
+          "portable laptop programming memory"
+        ]
+      },
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "metrics": {
+        "candidatePrecision": 1,
+        "candidateRecall": 0.5
+      },
+      "tables": [
+        {
+          "headers": [
+            "A",
+            "B",
+            "Label duplicate",
+            "Exact Jaccard",
+            "Candidate",
+            "Hamming",
+            "Verified"
+          ],
+          "rows": [
+            [
+              0,
+              1,
+              true,
+              0.5,
+              false,
+              10,
+              false
+            ],
+            [
+              0,
+              2,
+              true,
+              1,
+              true,
+              0,
+              true
+            ],
+            [
+              0,
+              3,
+              false,
+              0,
+              false,
+              14,
+              false
+            ],
+            [
+              0,
+              4,
+              false,
+              0,
+              false,
+              15,
+              false
+            ],
+            [
+              3,
+              4,
+              true,
+              0.5,
+              true,
+              7,
+              false
+            ],
+            [
+              1,
+              2,
+              true,
+              0.5,
+              false,
+              10,
+              false
+            ],
+            [
+              1,
+              3,
+              false,
+              0,
+              false,
+              12,
+              false
+            ],
+            [
+              2,
+              4,
+              false,
+              0,
+              false,
+              15,
+              false
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "MinHash banding and SimHash Hamming are candidate filters; exact Jaccard verifies threshold. Labels represent edited pairs, not the threshold itself.",
+      "elapsedMs": 2.008,
+      "individualExplanation": ""
+    },
+    {
+      "id": 18,
+      "title": "Heavy hitters and approximation review",
+      "input_fixture": {
+        "parameter": 4,
+        "seed": 5206,
+        "query": "lightweight laptop for programming",
+        "category": "All",
+        "catalogueSize": 1000
+      },
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "metrics": {
+        "events": 3000,
+        "decrements": 226,
+        "threshold": 600,
+        "counters": 4
+      },
+      "tables": [
+        {
+          "headers": [
+            "Query",
+            "Exact",
+            "Misra-Gries lower",
+            "Space-Saving estimate"
+          ],
+          "rows": [
+            [
+              "laptop",
+              2084,
+              1858,
+              2084
+            ],
+            [
+              "camera",
+              235,
+              9,
+              306
+            ],
+            [
+              "hub",
+              229,
+              3,
+              0
+            ],
+            [
+              "audio",
+              226,
+              0,
+              305
+            ],
+            [
+              "watch",
+              226,
+              0,
+              305
+            ]
+          ]
+        }
+      ],
+      "trace": [],
+      "explanation": "Misra-Gries retains items above N/(k+1) deterministically; estimates may undercount and order can differ. Space-Saving replaces a minimum counter.",
+      "elapsedMs": 17.6792,
+      "individualExplanation": ""
+    }
+  ]
+}

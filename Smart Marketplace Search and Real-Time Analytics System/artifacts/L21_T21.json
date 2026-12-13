@@ -1,0 +1,105 @@
+{
+  "id": 21,
+  "title": "KD trees and ball trees",
+  "input_fixture": {
+    "parameter": 12,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": "Exact neighbor agreement",
+  "observed": "Exact neighbor agreement",
+  "pass": true,
+  "metrics": {},
+  "tables": [
+    {
+      "headers": [
+        "Dim",
+        "Method",
+        "Build ms",
+        "Query ms",
+        "Points",
+        "Recall"
+      ],
+      "rows": [
+        [
+          4,
+          "scan",
+          0,
+          0.1257,
+          240,
+          1
+        ],
+        [
+          4,
+          "KD",
+          1.3043,
+          0.6597,
+          82,
+          1
+        ],
+        [
+          4,
+          "Ball",
+          12.5117,
+          0.2904,
+          114,
+          1
+        ],
+        [
+          12,
+          "scan",
+          0,
+          0.1434,
+          240,
+          1
+        ],
+        [
+          12,
+          "KD",
+          0.3577,
+          1.0122,
+          240,
+          1
+        ],
+        [
+          12,
+          "Ball",
+          8.7237,
+          0.3616,
+          233,
+          1
+        ],
+        [
+          64,
+          "scan",
+          0,
+          0.6529,
+          240,
+          1
+        ],
+        [
+          64,
+          "KD",
+          0.1921,
+          3.1873,
+          240,
+          1
+        ],
+        [
+          64,
+          "Ball",
+          33.6282,
+          1.0021,
+          240,
+          1
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Compare actual local measurements, including pruning crossover; no guarantee trees beat scan.",
+  "elapsedMs": 67.4187,
+  "individualExplanation": ""
+}

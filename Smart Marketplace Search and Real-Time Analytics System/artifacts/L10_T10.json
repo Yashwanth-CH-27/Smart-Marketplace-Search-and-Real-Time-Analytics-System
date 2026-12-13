@@ -1,0 +1,129 @@
+{
+  "input_fixture": {
+    "query": "wireless",
+    "toy": "abcbc",
+    "documents": [
+      {
+        "id": "P00001",
+        "description": "Lightweight 14-inch laptop with 16GB RAM and all-day battery for programming.",
+        "version": 1
+      },
+      {
+        "id": "P00002",
+        "description": "15-inch developer laptop with 32GB memory, SSD storage and a fast processor.",
+        "version": 1
+      },
+      {
+        "id": "P00003",
+        "description": "Portable 13-inch laptop with 8GB memory, USB-C charging and a bright display.",
+        "version": 1
+      },
+      {
+        "id": "P00004",
+        "description": "16-inch workstation laptop with a dedicated GPU and 1TB SSD.",
+        "version": 1
+      },
+      {
+        "id": "P00005",
+        "description": "Slim 14-inch laptop with a fingerprint reader and 16GB RAM.",
+        "version": 1
+      },
+      {
+        "id": "P00006",
+        "description": "Entry-level 14-inch laptop with SSD storage for students and online classes.",
+        "version": 1
+      },
+      {
+        "id": "P00007",
+        "description": "15-inch business laptop with a backlit keyboard and long battery life.",
+        "version": 1
+      },
+      {
+        "id": "P00008",
+        "description": "16-inch programming laptop with 16GB memory and dual cooling fans.",
+        "version": 1
+      },
+      {
+        "id": "P00009",
+        "description": "Compact 13-inch laptop with a light aluminium chassis.",
+        "version": 1
+      },
+      {
+        "id": "P00010",
+        "description": "Premium 14-inch touchscreen laptop with a high resolution panel.",
+        "version": 1
+      },
+      {
+        "id": "P00011",
+        "description": "Activity tracker with heart-rate monitoring and seven-day battery life.",
+        "version": 1
+      },
+      {
+        "id": "P00012",
+        "description": "Wireless over-ear headphones with active noise cancellation.",
+        "version": 1
+      },
+      {
+        "id": "P00013",
+        "description": "Compact GaN 65W multi-port USB-C wall charger.",
+        "version": 1
+      },
+      {
+        "id": "P00014",
+        "description": "27-inch IPS monitor with 1440p resolution and adjustable stand.",
+        "version": 1
+      },
+      {
+        "id": "P00015",
+        "description": "Tenkeyless mechanical keyboard with tactile switches.",
+        "version": 1
+      },
+      {
+        "id": "P00016",
+        "description": "Compact mirrorless camera with 4K recording and face autofocus.",
+        "version": 1
+      },
+      {
+        "id": "P00017",
+        "description": "Compact wireless speaker with Bluetooth 5.3 and 10-hour battery.",
+        "version": 1
+      },
+      {
+        "id": "P00018",
+        "description": "Compact wireless speaker with Bluetooth 5.3 and 10-hour battery.",
+        "version": 1
+      },
+      {
+        "id": "P00019",
+        "description": "Eight-port USB-C desk hub with Ethernet and HDMI output.",
+        "version": 1
+      },
+      {
+        "id": "P00020",
+        "description": "Weather-resistant action camera with electronic stabilization.",
+        "version": 1
+      }
+    ]
+  },
+  "expected": [
+    [
+      11,
+      16,
+      17
+    ],
+    false,
+    false
+  ],
+  "observed": [
+    [
+      11,
+      16,
+      17
+    ],
+    false,
+    false
+  ],
+  "pass": true,
+  "explanation": "Suffix automata store transitions and suffix links; clones split equivalence classes. Per-document mapping preserves boundaries.",
+  "individualExplanation": ""
+}

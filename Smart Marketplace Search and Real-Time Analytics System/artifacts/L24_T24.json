@@ -1,0 +1,53 @@
+{
+  "id": 24,
+  "title": "Vector service integration and trade offs",
+  "input_fixture": {
+    "parameter": 60000,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "eligible": 705,
+    "total": 1000,
+    "vectorBytes": 192000
+  },
+  "tables": [
+    {
+      "headers": [
+        "Strategy",
+        "Returned",
+        "Recall@5",
+        "ms"
+      ],
+      "rows": [
+        [
+          "Prefilter",
+          5,
+          1,
+          0.9458
+        ],
+        [
+          "Postfilter k=5",
+          4,
+          0.8,
+          1.6707
+        ],
+        [
+          "Postfilter k=50",
+          5,
+          1,
+          1.1344
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Select exact prefiltered vector scan for this small catalogue; later fuse with BM25. Query time excludes vector construction.",
+  "elapsedMs": 8.7003,
+  "individualExplanation": ""
+}

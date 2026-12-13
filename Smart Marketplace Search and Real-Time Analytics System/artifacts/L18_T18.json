@@ -1,0 +1,66 @@
+{
+  "id": 18,
+  "title": "Heavy hitters and approximation review",
+  "input_fixture": {
+    "parameter": 4,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "events": 3000,
+    "decrements": 226,
+    "threshold": 600,
+    "counters": 4
+  },
+  "tables": [
+    {
+      "headers": [
+        "Query",
+        "Exact",
+        "Misra-Gries lower",
+        "Space-Saving estimate"
+      ],
+      "rows": [
+        [
+          "laptop",
+          2084,
+          1858,
+          2084
+        ],
+        [
+          "camera",
+          235,
+          9,
+          306
+        ],
+        [
+          "hub",
+          229,
+          3,
+          0
+        ],
+        [
+          "audio",
+          226,
+          0,
+          305
+        ],
+        [
+          "watch",
+          226,
+          0,
+          305
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Misra-Gries retains items above N/(k+1) deterministically; estimates may undercount and order can differ. Space-Saving replaces a minimum counter.",
+  "elapsedMs": 17.6792,
+  "individualExplanation": ""
+}

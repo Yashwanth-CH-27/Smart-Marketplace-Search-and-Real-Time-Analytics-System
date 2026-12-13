@@ -1,0 +1,47 @@
+{
+  "id": 28,
+  "title": "Frequency summaries joins and set operations",
+  "input_fixture": {
+    "parameter": 32,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "exactJoin": 450660,
+    "estimatedJoin": 450660,
+    "joinError": 0
+  },
+  "tables": [
+    {
+      "headers": [
+        "Set operation",
+        "Exact",
+        "Estimate",
+        "Error"
+      ],
+      "rows": [
+        [
+          "Union",
+          250,
+          273.36720128034716,
+          23.36720128034716
+        ],
+        [
+          "Intersection",
+          220,
+          230.18211865497426,
+          10.18211865497426
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Nonnegative inner product sketch upper estimate; HLL overlap uses inclusion-exclusion of cardinality estimates, not register subtraction; error can amplify.",
+  "elapsedMs": 1.8757,
+  "individualExplanation": ""
+}

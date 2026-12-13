@@ -1,0 +1,10 @@
+{
+  "name": "smart-marketplace-search-and-real-time-analytics-system",
+  "version": "6.0.0",
+  "private": true,
+  "description": "Smart Marketplace Search and Real-Time Analytics System — Sessions 1–36, milestones M1–M6",
+  "scripts": {
+    "test": "node tests/engine.test.js && node tests/exact.test.js && node tests/advanced.test.js"
+  },
+  "license": "UNLICENSED"
+}

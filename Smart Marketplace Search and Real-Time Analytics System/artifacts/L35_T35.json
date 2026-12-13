@@ -1,0 +1,101 @@
+{
+  "id": 35,
+  "title": "Distributed retrieval and evaluation design",
+  "input_fixture": {
+    "parameter": 3,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": [
+    [
+      "P00001",
+      "P00008",
+      "P00006",
+      "P00009",
+      "P00010",
+      "P00004",
+      "P00005",
+      "P00007",
+      "P00002",
+      "P00003"
+    ],
+    [
+      "P00001",
+      "P00008",
+      "P00006",
+      "P00009",
+      "P00010",
+      "P00004",
+      "P00005",
+      "P00007",
+      "P00002",
+      "P00003"
+    ],
+    0.5
+  ],
+  "observed": [
+    [
+      "P00001",
+      "P00008",
+      "P00006",
+      "P00009",
+      "P00010",
+      "P00004",
+      "P00005",
+      "P00007",
+      "P00002",
+      "P00003"
+    ],
+    [
+      "P00001",
+      "P00008",
+      "P00006",
+      "P00009",
+      "P00010",
+      "P00004",
+      "P00005",
+      "P00007",
+      "P00002",
+      "P00003"
+    ],
+    0.5
+  ],
+  "pass": true,
+  "metrics": {
+    "shards": 3,
+    "failedReplica": 1,
+    "MRRtoy": 0.5,
+    "NDCGtoy": 0.6309297535714575
+  },
+  "tables": [
+    {
+      "headers": [
+        "Method",
+        "IDs"
+      ],
+      "rows": [
+        [
+          "Global",
+          "P00001, P00008, P00006, P00009, P00010, P00004, P00005, P00007, P00002, P00003"
+        ],
+        [
+          "Shard merge",
+          "P00001, P00008, P00006, P00009, P00010, P00004, P00005, P00007, P00002, P00003"
+        ],
+        [
+          "Replica recovery",
+          "P00001, P00008, P00006, P00009, P00010, P00004, P00005, P00007, P00002, P00003"
+        ]
+      ]
+    }
+  ],
+  "trace": [
+    "All shards share global BM25 statistics. Simulated failover uses identical local replica, not distributed infrastructure.",
+    "A/B plan: randomize users, predeclare success metric (search conversion), monitor latency/errors, estimate confidence intervals; no real-user impact measured."
+  ],
+  "explanation": "Shard correctness, replica recovery, toy metric calculation and held-out evaluation design.",
+  "elapsedMs": 10.5756,
+  "individualExplanation": ""
+}

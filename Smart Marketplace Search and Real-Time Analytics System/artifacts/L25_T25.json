@@ -1,0 +1,53 @@
+{
+  "id": 25,
+  "title": "Streaming model and bounded state",
+  "input_fixture": {
+    "parameter": 3000,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": "All accepted; bounded recent window",
+  "observed": "All accepted; bounded recent window",
+  "pass": true,
+  "metrics": {},
+  "tables": [
+    {
+      "headers": [
+        "Events",
+        "Accepted",
+        "Sketch payload bytes",
+        "Recent records",
+        "ms"
+      ],
+      "rows": [
+        [
+          100,
+          100,
+          2368,
+          100,
+          1.2621
+        ],
+        [
+          3000,
+          3000,
+          3936,
+          101,
+          27.2718
+        ],
+        [
+          6000,
+          6000,
+          4256,
+          101,
+          119.6032
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Iterator does not retain raw events; HLL/CMS fixed, centroid digest compresses, recent records bounded for this one-event-per-tick fixture. Trend samples are evaluation output, not processor memory.",
+  "elapsedMs": 148.185,
+  "individualExplanation": ""
+}

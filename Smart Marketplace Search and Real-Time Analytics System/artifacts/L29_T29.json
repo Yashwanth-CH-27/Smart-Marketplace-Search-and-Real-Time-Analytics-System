@@ -1,0 +1,140 @@
+{
+  "id": 29,
+  "title": "Online decisions and concept drift",
+  "input_fixture": {
+    "parameter": 3,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "LRUMisses": 10,
+    "optimalMisses": 7,
+    "falseAlarms": 0,
+    "detectionDelay": 30
+  },
+  "tables": [
+    {
+      "headers": [
+        "Request",
+        "LRU",
+        "OPT",
+        "LRU misses",
+        "OPT misses"
+      ],
+      "rows": [
+        [
+          1,
+          "1",
+          "1",
+          1,
+          1
+        ],
+        [
+          2,
+          "1,2",
+          "1,2",
+          2,
+          2
+        ],
+        [
+          3,
+          "1,2,3",
+          "1,2,3",
+          3,
+          3
+        ],
+        [
+          4,
+          "2,3,4",
+          "1,2,4",
+          4,
+          4
+        ],
+        [
+          1,
+          "3,4,1",
+          "1,2,4",
+          5,
+          4
+        ],
+        [
+          2,
+          "4,1,2",
+          "1,2,4",
+          6,
+          4
+        ],
+        [
+          5,
+          "1,2,5",
+          "1,2,5",
+          7,
+          5
+        ],
+        [
+          1,
+          "2,5,1",
+          "1,2,5",
+          7,
+          5
+        ],
+        [
+          2,
+          "5,1,2",
+          "1,2,5",
+          7,
+          5
+        ],
+        [
+          3,
+          "1,2,3",
+          "2,5,3",
+          8,
+          6
+        ],
+        [
+          4,
+          "2,3,4",
+          "5,3,4",
+          9,
+          7
+        ],
+        [
+          5,
+          "3,4,5",
+          "5,3,4",
+          10,
+          7
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Alarm index"
+      ],
+      "rows": [
+        [
+          230
+        ],
+        [
+          240
+        ],
+        [
+          250
+        ],
+        [
+          260
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "Offline optimal evicts farthest future use. LRU has a standard k-competitive bound for equal-sized pages; measured trace ratio is not the theorem. Drift threshold 0.3, two 40-event windows.",
+  "elapsedMs": 0.4057,
+  "individualExplanation": ""
+}

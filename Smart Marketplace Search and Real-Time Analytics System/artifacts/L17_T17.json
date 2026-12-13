@@ -1,0 +1,116 @@
+{
+  "id": 17,
+  "title": "Duplicate listings and locality sensitive hashing",
+  "input_fixture": {
+    "parameter": 60,
+    "seed": 5206,
+    "query": "lightweight laptop for programming",
+    "category": "All",
+    "catalogueSize": 1000,
+    "texts": [
+      "compact wireless speaker bluetooth battery",
+      "compact wireless speaker bluetooth long battery",
+      "compact wireless speaker bluetooth battery",
+      "lightweight laptop programming memory",
+      "portable laptop programming memory"
+    ]
+  },
+  "expected": true,
+  "observed": true,
+  "pass": true,
+  "metrics": {
+    "candidatePrecision": 1,
+    "candidateRecall": 0.5
+  },
+  "tables": [
+    {
+      "headers": [
+        "A",
+        "B",
+        "Label duplicate",
+        "Exact Jaccard",
+        "Candidate",
+        "Hamming",
+        "Verified"
+      ],
+      "rows": [
+        [
+          0,
+          1,
+          true,
+          0.5,
+          false,
+          10,
+          false
+        ],
+        [
+          0,
+          2,
+          true,
+          1,
+          true,
+          0,
+          true
+        ],
+        [
+          0,
+          3,
+          false,
+          0,
+          false,
+          14,
+          false
+        ],
+        [
+          0,
+          4,
+          false,
+          0,
+          false,
+          15,
+          false
+        ],
+        [
+          3,
+          4,
+          true,
+          0.5,
+          true,
+          7,
+          false
+        ],
+        [
+          1,
+          2,
+          true,
+          0.5,
+          false,
+          10,
+          false
+        ],
+        [
+          1,
+          3,
+          false,
+          0,
+          false,
+          12,
+          false
+        ],
+        [
+          2,
+          4,
+          false,
+          0,
+          false,
+          15,
+          false
+        ]
+      ]
+    }
+  ],
+  "trace": [],
+  "explanation": "MinHash banding and SimHash Hamming are candidate filters; exact Jaccard verifies threshold. Labels represent edited pairs, not the threshold itself.",
+  "elapsedMs": 2.008,
+  "individualExplanation": ""
+}
